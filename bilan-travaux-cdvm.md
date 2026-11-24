@@ -217,7 +217,7 @@ Les points de conception qui font la différence entre un script jetable et un o
 - **Le récapitulatif résout les rétro-références.** Plutôt que d'afficher le pattern regex brut, `applyReplacements()` calcule le remplacement **réellement obtenu pour chaque occurrence** (en résolvant les `$1`/`$2`) avant de l'enregistrer. Le rapport affiche `->SetCellValue( → ->setCellValue( (47 fois)` — quelque chose qu'on peut relire et vérifier — au lieu d'une expression régulière. Les suppressions sont d'ailleurs typées différemment des remplacements, pour ne pas afficher une flèche vers le vide.
 - **Un rappel final explicite** : tester les fichiers, vérifier que PhpSpreadsheet est installé, adapter le chemin d'autoload, et penser aux `.bak`.
 
-**Résultat concret :** la migration de la génération Excel a été menée sur l'ensemble du parc — 15 fichiers répartis sur 9 applications plus le moteur Belight — de façon uniforme et vérifiable, avec un rapport de conversion pour chaque fichier. Le parc est sorti d'une dépendance abandonnée depuis huit ans.
+**Résultat concret :** la migration de la génération Excel a été menée sur l'ensemble du parc — 15 fichiers répartis sur 9 applications plus le moteur Belight — de façon uniforme et vérifiable, avec un rapport de conversion pour chaque fichier. Le parc est sorti d'une dépendance abandonnée depuis neuf ans.
 
 ---
 

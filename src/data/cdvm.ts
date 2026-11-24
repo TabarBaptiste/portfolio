@@ -23,9 +23,9 @@ export const intro = {
   title: 'Outillage du cycle de vie applicatif',
   period: 'Octobre 2023 → septembre 2026 · Domaine Développement',
   paragraphs: [
-    "Le parc applicatif du CDVM, c'est une trentaine d'applications métier qui partagent toutes le même moteur maison, **Belight** - un socle backend PHP et interface ExtJS commun à tout le parc. Ces applications vivent sur des dépôts **SVN**, clonés localement sur des postes Windows, et sont déployées sur des serveurs Linux en développement, qualification et production.",
+    "Le parc applicatif du CDVM, c'est une trentaine d'applications métier qui partagent toutes le même moteur maison, **Belight** - un backend PHP et une interface ExtJS communs à tout le parc. Ces applications vivent sur des dépôts **SVN**, clonés localement sur des postes Windows, et sont déployées sur des serveurs Linux en développement, qualification et production.",
     "Autour de ce parc, il y avait tout un ensemble de gestes **répétitifs, manuels et faillibles** : vérifier qu'un serveur de production est bien configuré avant d'y installer une application, fabriquer à la main la liste des fichiers d'un livrable, administrer les dépôts SVN en se connectant directement sur le serveur, migrer une librairie de génération Excel obsolète application par application.",
-    "Le fil rouge de mon travail a été de **transformer ces gestes manuels en outils**, et de ramener ces outils **dans Belight et dans les interfaces que l'équipe utilise déjà**, plutôt que dans des scripts que seul leur auteur sait lancer.",
+    "J'ai **transformé ces gestes manuels en outils**, intégrés à **Belight et aux interfaces que l'équipe utilise déjà**.",
   ],
 };
 
@@ -44,7 +44,7 @@ export const glossaire: GlossaireEntry[] = [
     slug: 'belight',
     match: ['Belight'],
     definition:
-      "Le moteur maison du CDVM : un socle commun de backend PHP et d'interface ExtJS, partagé par la trentaine d'applications métier du parc. Chaque application est une déclinaison de ce même socle.",
+      "Le moteur maison du CDVM : un backend PHP et une interface ExtJS communs, partagés par la trentaine d'applications métier du parc. Chaque application est une déclinaison de ce même moteur.",
   },
   {
     term: 'ExtJS',
@@ -154,7 +154,8 @@ export const chantiers: Chantier[] = [
         title: "L'architecture de sécurité",
         paragraphs: [
           "Le point de départ était contraignant : Apache tourne sous un compte volontairement limité, qui n'a évidemment pas le droit de créer des dépôts SVN ni de modifier le fichier d'authentification SVN. Lui donner ces droits aurait été inacceptable.",
-          "La solution a été de construire un intermédiaire unique en Bash, exécuté avec des droits root via `sudo`, mais strictement encadré : il n'expose qu'un catalogue fermé d'une treizaine d'opérations précises, et refuse explicitement tout ce qui n'y figure pas. PHP ne peut donc jamais exécuter une commande arbitraire en root, il peut seulement demander l'une des opérations prévues au catalogue, elle-même doublement validée : une première fois côté PHP, une seconde fois dans le wrapper Bash, avec des règles strictes sur les noms de dépôts autorisés, les types d'opérations possibles, et une vérification que le dépôt existe vraiment avant d'agir dessus.",
+          "La solution a été de construire un intermédiaire unique en Bash, exécuté avec des droits root via `sudo`, mais strictement encadré : il n'expose qu'un catalogue fermé d'une treizaine d'opérations précises, et refuse explicitement tout ce qui n'y figure pas.",
+          "PHP ne peut donc jamais exécuter une commande arbitraire en root : il peut seulement demander l'une des opérations prévues au catalogue. Chacune est validée deux fois, côté PHP puis dans le wrapper Bash, avec des règles strictes sur les noms de dépôts autorisés et les types d'opérations possibles, et une vérification que le dépôt existe vraiment avant d'agir dessus.",
           "Un détail dont je suis particulièrement content : la suppression d'un compte SVN est bloquée si ce compte a une activité réelle dans l'historique d'au moins un dépôt, l'outil parcourt tous les dépôts, vérifie si la personne y a commité quelque chose, et si oui, demande une confirmation explicite plutôt que de supprimer silencieusement un compte qui fait partie de la mémoire du projet.",
         ],
       },
@@ -169,7 +170,7 @@ export const chantiers: Chantier[] = [
         ],
       },
       {
-        title: 'La sauvegarde, le morceau le plus élaboré',
+        title: 'La sauvegarde en tâche de fond',
         paragraphs: [
           "Une sauvegarde complète de tous les dépôts SVN prend plusieurs minutes, bien au-delà de ce qu'une page web peut attendre sans se bloquer. J'ai conçu ce traitement pour qu'il se lance en tâche de fond, indépendamment de la page qui l'a déclenché, en écrivant sa progression dans un fichier de suivi que l'interface interroge régulièrement pour alimenter une vraie barre de progression ExtJS.",
           "Plusieurs garde-fous s'y ajoutent : si une sauvegarde est déjà en cours, l'interface affiche qui l'a lancée. Le pourcentage affiché ne peut jamais atteindre 100 % tant que le traitement n'est pas réellement terminé. Le téléchargement du fichier final vérifie strictement que le chemin demandé reste dans le répertoire autorisé. Et les fichiers temporaires sont nettoyés automatiquement.",
@@ -192,7 +193,12 @@ export const chantiers: Chantier[] = [
       {
         title: 'Un outil qui répond à une seule question',
         paragraphs: [
-          "J'ai construit un script autonome, déposable sur n'importe quel serveur, qui répond à : *cette machine est-elle prête à accueillir l'application ?* Il exécute une série de contrôles : la version de PHP, avec une comparaison volontairement stricte, version majeure et mineure identiques, seul le correctif peut être supérieur, parce qu'un serveur en PHP 8.3 n'est pas « mieux » qu'un serveur attendu en PHP 8.2, c'est une version différente. Les réglages PHP critiques (mémoire allouée, durée d'exécution maximale, taille de fichiers acceptée), lus **directement dans le fichier `php.ini`** du serveur plutôt qu'en interrogeant PHP sur ses propres réglages, parce qu'en ligne de commande, PHP charge parfois un `php.ini` différent de celui utilisé par Apache, et une simple interrogation aurait pu donner une réponse trompeuse. L'état du service MariaDB et sa version, avec une commande adaptée selon Windows ou Linux, pour que le même outil serve en développement comme en production. Les extensions PHP requises, pilotées par une liste où chaque extension à vérifier est simplement décommentée, à la portée de n'importe quel exploitant sans toucher au code. Et deux contrôles réseau optionnels : la joignabilité de l'Active Directory de la collectivité, et celle d'un webservice SOAP interne, activés uniquement si nécessaire.",
+          "J'ai construit un script autonome, déposable sur n'importe quel serveur, qui répond à : *cette machine est-elle prête à accueillir l'application ?* Il exécute une série de contrôles.",
+          "La version de PHP, avec une comparaison volontairement stricte : version majeure et mineure identiques, seul le correctif peut être supérieur. Un serveur en PHP 8.3 n'est pas « mieux » qu'un serveur attendu en PHP 8.2, c'est une version différente.",
+          "Les réglages PHP critiques (mémoire allouée, durée d'exécution maximale, taille de fichiers acceptée), lus **directement dans le fichier `php.ini`** du serveur plutôt qu'en interrogeant PHP sur ses propres réglages. En ligne de commande, PHP charge parfois un `php.ini` différent de celui utilisé par Apache, et une simple interrogation aurait pu donner une réponse trompeuse.",
+          "L'état du service MariaDB et sa version, avec une commande adaptée selon Windows ou Linux, pour que le même outil serve en développement comme en production.",
+          "Les extensions PHP requises, pilotées par une liste où chaque extension à vérifier est simplement décommentée, à la portée de n'importe quel exploitant sans toucher au code.",
+          "Deux contrôles réseau optionnels : la joignabilité de l'Active Directory de la collectivité, et celle d'un webservice SOAP interne, activés uniquement si nécessaire.",
         ],
       },
       {
@@ -202,7 +208,7 @@ export const chantiers: Chantier[] = [
         ],
       },
       {
-        title: "Le pont avec l'existant",
+        title: "De la procédure Word à la configuration",
         paragraphs: [
           "Restait un maillon : quelqu'un devait quand même écrire la configuration de vérification en recopiant le document Word à la main. J'ai automatisé cette étape aussi : l'outil ouvre le `.docx` de procédure comme ce qu'il est au fond, une archive ZIP, en extrait le texte en préservant sa structure en paragraphes, puis repère automatiquement le nom de l'application, les versions attendues, les réglages et les extensions à activer.",
         ],
@@ -229,7 +235,7 @@ export const chantiers: Chantier[] = [
         ],
       },
       {
-        title: 'La factorisation qui compte',
+        title: 'Un seul bloc de génération',
         paragraphs: [
           "À ce stade, j'avais deux façons de générer la même configuration : le script en ligne de commande d'un côté, le formulaire web de l'autre. Deux chemins qui produisent la même chose finissent toujours par diverger un jour. J'ai extrait cette logique dans un seul bloc partagé, utilisé par les deux entrées : la configuration générée est identique, quel que soit le chemin emprunté. Ce bloc commun embarque une petite intelligence contextuelle : l'adresse de l'Active Directory n'est proposée que si l'extension LDAP est cochée, et il en va de même pour le webservice SOAP.",
         ],
@@ -237,7 +243,7 @@ export const chantiers: Chantier[] = [
       {
         title: 'Le kit de déploiement complet',
         paragraphs: [
-          "Dernière brique : un bouton qui récupère automatiquement depuis SVN la dernière version des outils de vérification, les regroupe dans une archive ZIP horodatée, et la propose au téléchargement.",
+          "Dernier élément : un bouton qui récupère automatiquement depuis SVN la dernière version des outils de vérification, les regroupe dans une archive ZIP horodatée, et la propose au téléchargement.",
         ],
       },
     ],
@@ -258,17 +264,17 @@ export const chantiers: Chantier[] = [
       {
         title: 'La détection automatique du dépôt',
         paragraphs: [
-          "J'ai construit une fenêtre de comparaison, ouverte depuis le module Package, qui détecte toute seule l'application en cours, retrouve automatiquement son dépôt SVN, et vérifie que cette information correspond bien à ce qui est déclaré dans **Liste Serveur**, l'application de la collectivité qui centralise l'inventaire de toutes les applications. Si les deux ne correspondent pas, un message d'alerte invite à corriger la fiche du référentiel, l'outil ne se contente pas de fonctionner, il signale au passage les incohérences qu'il croise. Et cette vérification n'est jamais bloquante : si Liste Serveur est injoignable, la comparaison fonctionne quand même.",
+          "J'ai construit une fenêtre de comparaison, ouverte depuis le module Package, qui détecte toute seule l'application en cours, retrouve automatiquement son dépôt SVN, et vérifie que cette information correspond bien à ce qui est déclaré dans **Liste Serveur**, l'application de la collectivité qui centralise l'inventaire de toutes les applications. Si les deux ne correspondent pas, un message d'alerte invite à corriger la fiche du référentiel, l'outil signale aussi les incohérences qu'il croise. Et cette vérification n'est jamais bloquante : si Liste Serveur est injoignable, la comparaison fonctionne quand même.",
         ],
       },
       {
-        title: 'Choisir une révision en la lisant, pas en la devinant',
+        title: "Lire l'historique avant de choisir une révision",
         paragraphs: [
-          "L'outil récupère l'historique des révisions SVN de l'application, chaque révision accompagnée de sa date et de son message de commit. On choisit donc sa révision de départ en lisant ce qui a été livré, pas en devinant un numéro au hasard. Un souci d'encodage m'a occupé un moment : les messages de commit ont été écrits sur plus de dix ans, depuis des postes et des clients SVN différents, et certains caractères accentués mal encodés faisaient planter l'affichage. J'ai ajouté une étape de normalisation systématique.",
+          "L'outil récupère l'historique des révisions SVN de l'application, chaque révision accompagnée de sa date et de son message de commit. On choisit donc sa révision de départ d'après ce qui a été livré. Un souci d'encodage m'a occupé un moment : les messages de commit ont été écrits sur plus de dix ans, depuis des postes et des clients SVN différents, et certains caractères accentués mal encodés faisaient planter l'affichage. J'ai ajouté une étape de normalisation systématique.",
         ],
       },
       {
-        title: 'Le cœur : une comparaison qui connaît les règles du métier',
+        title: 'Une comparaison qui applique les règles du métier',
         paragraphs: [
           "Une fois les deux révisions choisies, l'outil lance une comparaison SVN entre elles, puis applique un filtrage qui encode les règles réelles de fabrication d'un livrable au CDVM : les fichiers propres à l'IDE de développement sont exclus, les fichiers de journalisation ne sont jamais livrés, certains dossiers techniques ne conservent que leur structure. Ces règles, c'était de la connaissance qu'il fallait avoir en tête à chaque livraison. Elles sont maintenant appliquées automatiquement, de la même façon, quelle que soit la personne qui prépare le livrable.",
           "Les résultats s'insèrent directement dans la grille du module Package, avec une vérification pour éviter les doublons, et un compte-rendu chiffré.",
@@ -276,7 +282,7 @@ export const chantiers: Chantier[] = [
       },
     ],
     result:
-      "La construction d'un livrable passe de « se souvenir de ce qu'on a fait » à « choisir deux révisions SVN ». Le risque d'oubli disparaît.",
+      "Pour construire un livrable, on choisit deux révisions SVN. Le risque d'oubli disparaît.",
   },
   {
     slug: 'convert-phpexcel',
@@ -285,21 +291,21 @@ export const chantiers: Chantier[] = [
     tagline: 'La migration PHPExcel → PhpSpreadsheet',
     tags: ['PHP 8', 'CLI', 'Regex', 'Migration'],
     problem: [
-      "PHPExcel, la librairie utilisée par une quinzaine de modules d'édition pour générer des fichiers Excel, est abandonnée depuis 2017. Sa remplaçante, PhpSpreadsheet, impose des changements mécaniques mais nombreux et dispersés : des noms de méthodes différents, des constantes déplacées, des propriétés de mise en forme renommées, des formats de valeurs qui changent. Ces usages étaient répartis dans une quinzaine de fichiers, sur autant d'applications différentes du parc, plus le cœur du moteur Belight.",
+      "PHPExcel, la librairie utilisée par une quinzaine de modules d'édition pour générer des fichiers Excel, est abandonnée depuis 2017. Sa remplaçante, PhpSpreadsheet, impose des changements mécaniques mais nombreux et dispersés : des noms de méthodes différents, des constantes déplacées, des propriétés de mise en forme renommées, des formats de valeurs qui changent. Ces usages étaient répartis dans une quinzaine de fichiers, sur neuf applications différentes du parc, plus le cœur du moteur Belight.",
       "Le faire à la main, c'était garantir des oublis : une propriété de mise en forme oubliée ne fait pas planter le code, elle produit silencieusement un fichier Excel sans bordures.",
     ],
     sections: [
       {
-        title: 'Un convertisseur, pas un script jetable',
+        title: 'Un convertisseur réutilisable',
         paragraphs: [
           "J'ai construit un outil de conversion automatique en PHP, capable de traiter un fichier isolé ou un dossier entier, piloté par une liste de correspondances entre l'ancienne et la nouvelle écriture, facile à enrichir dès qu'un nouveau cas se présente.",
-          "Quelques choix de conception font la différence entre un script jetable et un outil de confiance : une copie de sauvegarde n'est créée que si le fichier va réellement être modifié. Si l'écriture du fichier converti échoue, la sauvegarde est automatiquement remise en place. Les nouvelles déclarations `use` nécessaires à PhpSpreadsheet sont insérées au bon endroit, juste après celles qui existent déjà, pour que le fichier converti reste lisible. Et l'outil peut être relancé sans risque sur un fichier déjà converti : il détecte que le travail est déjà fait et ne le refait pas.",
-          "Le compte-rendu produit après chaque conversion affiche pour chaque changement le texte exact avant et après, pas une expression régulière abstraite, on peut le relire comme une vraie relecture, et repérer immédiatement si quelque chose semble anormal.",
+          "Quelques choix de conception en font un outil de confiance : une copie de sauvegarde n'est créée que si le fichier va réellement être modifié. Si l'écriture du fichier converti échoue, la sauvegarde est automatiquement remise en place. Les nouvelles déclarations `use` nécessaires à PhpSpreadsheet sont insérées au bon endroit, juste après celles qui existent déjà, pour que le fichier converti reste lisible. Et l'outil peut être relancé sans risque sur un fichier déjà converti : il détecte que le travail est déjà fait et ne le refait pas.",
+          "Le compte-rendu produit après chaque conversion affiche pour chaque changement le texte exact avant et après. On le relit comme une relecture de code et on repère tout de suite ce qui semble anormal.",
         ],
       },
     ],
     result:
-      "La migration a été menée sur l'ensemble du parc concerné, quinze fichiers, répartis sur neuf applications différentes, plus le moteur Belight, de façon uniforme et vérifiable. Le parc applicatif est sorti d'une dépendance abandonnée depuis huit ans.",
+      "La migration a été menée sur l'ensemble du parc concerné, quinze fichiers, répartis sur neuf applications différentes, plus le moteur Belight, de façon uniforme et vérifiable. Le parc applicatif est sorti d'une dépendance abandonnée depuis neuf ans.",
   },
 ];
 
@@ -327,4 +333,4 @@ export const principes = [
 ];
 
 export const conclusion =
-  "En une phrase : j'ai pris cinq gestes manuels, risqués et concentrés sur quelques personnes, et j'en ai fait des outils validés, tracés et accessibles à toute l'équipe, sans jamais élargir les droits du compte Apache d'un pouce.";
+  "Cinq gestes manuels sont devenus des outils accessibles à toute l'équipe, sans élargir les droits du compte Apache.";

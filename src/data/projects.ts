@@ -50,9 +50,9 @@ export const projects: Project[] = [
       { name: 'Réservation', path: '/projects/alydousheure/reserver.webp' },
     ],
     detailedContent: {
-      introduction: 'Plateforme web **full-stack** développée pour digitaliser l\'activité d\'une masseuse professionnelle indépendante.\n\nLe projet couvre l\'ensemble du parcours client : de la découverte des prestations à la réservation en ligne, en passant par le paiement sécurisé et la gestion post-visite (avis clients).\n\nCôté professionnel, l\'application offre un **tableau de bord complet** pour gérer les réservations, visualiser les statistiques, administrer les prestations et paramétrer le site.\n\nL\'architecture est pensée pour être **performante, maintenable et évolutive**, avec une **séparation claire entre frontend et backend**, un **déploiement automatisé** et une **gestion rigoureuse des données sensibles**.',
+      introduction: 'Plateforme web **full-stack** développée pour digitaliser l\'activité d\'une masseuse professionnelle indépendante.\n\nLe projet couvre l\'ensemble du parcours client : de la découverte des prestations à la réservation en ligne, en passant par le paiement sécurisé et la gestion post-visite (avis clients).\n\nCôté professionnel, l\'application offre un **tableau de bord complet** pour gérer les réservations, visualiser les statistiques, administrer les prestations et paramétrer le site.\n\nLe frontend Next.js (Vercel) et le backend NestJS (Render) sont déployés séparément par GitHub Actions.',
       features: [
-        'Système de réservation intelligent :',
+        'Réservation en ligne :',
         '  • Consultation des disponibilités en temps réel',
         '  • Sélection de prestations et créneaux horaires',
         '  • Gestion automatique des conflits et blocages',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
         {
           title: 'Frontend - Next.js',
           items: [
-            'Framework React moderne avec **App Router** pour une navigation fluide avec **Next.js**',
+            '**Next.js** (framework React) avec **App Router**',
             '**Server-Side Rendering (SSR)** pour l\'optimisation SEO',
             '**TypeScript** pour la sécurité des types',
             '**Tailwind CSS** pour un design responsive et cohérent',
@@ -93,7 +93,7 @@ export const projects: Project[] = [
         {
           title: 'Backend - NestJS',
           items: [
-            'Architecture modulaire et scalable avec **NestJS**',
+            'Backend **NestJS** découpé en modules',
             '**TypeScript** côté serveur pour une cohérence totale',
             'API REST sécurisée avec validation des données via **class-validator**',
             'Authentification JWT avec système de refresh tokens',
@@ -153,7 +153,7 @@ export const projects: Project[] = [
           ]
         }
       ],
-      workflow: 'Le projet suit un **workflow de développement moderne** :\n\n1. **Développement local** : Docker Compose pour orchestrer PostgreSQL, backend et frontend\n2. **Contrôle qualité** : GitHub Actions exécute les tests et validations à chaque push\n3. **Déploiement automatique** : merge sur `main` déclenche le déploiement sur Vercel (frontend) et Render (backend)\n4. **Monitoring** : surveillance des logs et des erreurs via les dashboards Vercel et Render\n\nCette approche garantit **fiabilité**, **traçabilité** et **déploiements rapides** tout en minimisant les risques d\'erreur.',
+      workflow: 'Le projet suit ce workflow :\n\n1. **Développement local** : Docker Compose pour orchestrer PostgreSQL, backend et frontend\n2. **Contrôle qualité** : GitHub Actions exécute les tests et validations à chaque push\n3. **Déploiement automatique** : merge sur `main` déclenche le déploiement sur Vercel (frontend) et Render (backend)\n4. **Monitoring** : surveillance des logs et des erreurs via les dashboards Vercel et Render',
       monitoring: 'Le projet intègre plusieurs couches de surveillance :\n\n• **Logs structurés** pour le débogage et l\'analyse\n• **Gestion centralisée des erreurs** côté backend\n• **Webhooks Stripe** pour tracer les événements de paiement\n• **Dashboards Vercel et Render** pour les métriques de performance\n• **Emails de notification** pour les événements critiques',
       assets: {
         title: 'Architecture globale',
@@ -178,13 +178,13 @@ export const projects: Project[] = [
     demoLabel: 'Marketplace',
     category: 'web',
     screenshots: [
-      { name: 'Procesus de génération', path: '/projects/PHP_DAO_Generator-visual_selection.webp' },
+      { name: 'Processus de génération', path: '/projects/PHP_DAO_Generator-visual_selection.webp' },
       { name: 'Workflow CI/CD', path: '/projects/CI-CD-dao.svg' },
-      { name: 'Pipline et surveillance automatisés', path: '/projects/monitoring-black-dao.svg' },
-      { name: 'Pipline et surveillance automatisés', path: '/projects/monitoring-white-dao.svg' },
+      { name: 'Pipeline et surveillance automatisés', path: '/projects/monitoring-black-dao.svg' },
+      { name: 'Pipeline et surveillance automatisés', path: '/projects/monitoring-white-dao.svg' },
     ],
     detailedContent: {
-      introduction: 'Ce projet a été développé à la demande de mon maître d’apprentissage au Conseil Départemental du Val-de-Marne.\n\n L’objectif était de simplifier et d’accélérer la création des objets DAO utilisés quotidiennement par l’équipe, en automatisant une tâche répétitive et source d’erreurs lorsqu’elle est réalisée manuellement.\n\n Les DAO (Data Access Objects) constituent un élément central de l’architecture PHP interne : ils assurent l’accès aux données stockées dans différents systèmes de gestion de base de données.\n\n L’extension permet aujourd’hui de générer ces fichiers en quelques secondes, tout en garantissant une structure cohérente et homogène.',
+      introduction: 'Ce projet a été développé à la demande de mon maître d’apprentissage au Conseil Départemental du Val-de-Marne.\n\n L’objectif était de simplifier et d’accélérer la création des objets DAO utilisés quotidiennement par l’équipe, en automatisant une tâche répétitive et source d’erreurs lorsqu’elle est réalisée manuellement.\n\n Les DAO (Data Access Objects) donnent accès aux données stockées dans différents systèmes de gestion de base de données, dans toute l’architecture PHP interne.\n\n L’extension génère aujourd’hui ces fichiers en quelques secondes, avec la même structure à chaque fois.',
       features: [
         'Connexion simple aux serveurs de bases de données via un formulaire intégré.',
         'Exploration des bases, schémas et tables directement depuis la sidebar VSCode.',
@@ -197,7 +197,7 @@ export const projects: Project[] = [
       technical: [
         {
           title: 'Développement',
-          items: ['Extension a été développée en **TypeScript**.',
+          items: ['L’extension est développée en **TypeScript**.',
             'Architecture pensée pour être modulaire et facilement extensible.',
             'Gestion d’erreurs renforcée grâce à **Sentry**.',
             'Mots de passe des serveurs chiffrés en **AES-256-CBC** (dérivation de clé via scrypt) pour sécuriser les informations de connexion stockées localement.'
@@ -207,7 +207,7 @@ export const projects: Project[] = [
           title: 'Génération de code',
           items: [
             'Génération de code PHP complet : attributs typés, accesseurs (getters/setters) et méthodes CRUD (`read`, `insert`, `update`, `delete`) documentés avec PHPDoc.',
-            'Détection intelligente du projet PHP cible : si aucun dossier ne correspond exactement au nom de la base de données, une **distance de Levenshtein** permet de retrouver le projet le plus proche.',
+            'Détection du projet PHP cible : si aucun dossier ne correspond exactement au nom de la base de données, une **distance de Levenshtein** permet de retrouver le projet le plus proche.',
             'Versioning automatique des fichiers DAO existants (`1.00` → `1.10` → `1.20`...) à chaque régénération, pour suivre l\'historique des modifications.'
           ]
         },
@@ -223,13 +223,12 @@ export const projects: Project[] = [
         {
           title: 'Déploiement',
           items: [
-            'La publication de l\'extension est automatisée grâce à **Azure**, permettant l\'**hébergement des artefacts de build**, la **gestion sécurisée du jeton VSCE** et le **déclenchement des workflows de publication**.',
-            'Ce pipeline garantit des mises à jour rapides, cohérentes et reproductibles.'
+            'La publication de l\'extension est automatisée avec **Azure**, qui héberge les artefacts de build et le jeton VSCE, et déclenche les workflows de publication.'
           ]
         },
         {
           title: 'Monitoring',
-          items: ['J\'ai utilisé **Sentry** pour récupérer les erreurs utilisateurs pour de les résoudre au plus vite afin d\'éviter une mauvaise expérience utilisateur.']
+          items: ['J\'ai utilisé **Sentry** pour récupérer les erreurs des utilisateurs et les corriger au plus vite.']
         }
       ]
     }
@@ -311,13 +310,13 @@ export const projects: Project[] = [
   {
     slug: 'furious-ducks-thetiptop',
     title: 'Furious Ducks - Thé Tip Top : jeu-concours & refonte de marque',
-    description: 'Projet de fin d\'année réalisé en groupe de trois au sein d\'une agence fictive : conception et développement d\'une plateforme de jeu-concours "100% gagnant" pour une marque de thé, avec refonte complète de son identité visuelle et stratégie digitale associée. Architecture full-TypeScript (NestJS, Next.js, PostgreSQL) pensée pour absorber 500 000 codes uniques et des pics de trafic imprévisibles.',
+    description: 'Projet de fin d\'année réalisé en groupe de trois au sein d\'une agence fictive : conception et développement d\'une plateforme de jeu-concours "100% gagnant" pour une marque de thé, avec refonte complète de son identité visuelle et stratégie digitale associée. Architecture full-TypeScript (NestJS, Next.js, PostgreSQL) pensée pour absorber 500 000 codes uniques, avec des tests de charge jusqu\'à 500 utilisateurs simultanés.',
     seoDescription: 'Jeu-concours « 100 % gagnant » pour une marque de thé : 500 000 codes uniques, refonte de marque. Architecture NestJS, Next.js, PostgreSQL, Redis.',
     image: '',
     technologies: ['NestJS', 'Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Docker', 'Cypress', 'K6'],
     category: 'web',
     detailedContent: {
-      introduction: 'Projet de fin d\'année réalisé en équipe de trois au sein de "Furious Ducks", une agence digitale fictive mise en situation dans le cadre de ma formation. Le client, "Thé Tip Top", est lui aussi fictif, mais l\'ensemble du dossier (cahier des charges, spécifications techniques, benchmark concurrentiel, stratégie et code) a été traité avec des exigences professionnelles réelles, jusqu\'à la mise en ligne du site pour la soutenance.\n\nLa demande : à l\'occasion de l\'ouverture d\'une dixième boutique, digitaliser un jeu-concours "100% gagnant" déclenché par un acte d\'achat en boutique (code ticket à 10 caractères saisi en ligne, gain instantané), tout en profitant de l\'opération pour refondre l\'identité visuelle de la marque et construire une véritable stratégie d\'acquisition et de fidélisation digitale.\n\nEn tant que **Développeur Lead** de l\'équipe, j\'ai piloté l\'architecture technique et les choix de stack, en binôme avec une cheffe de projet (stratégie marketing digitale) et un UX/UI designer. Ma partie de ce dossier porte sur la conception du backend, du frontend et de l\'infrastructure de la plateforme ; le [workflow CI/CD industrialisé de l\'agence](/projects/furious-ducks-cicd) que j\'ai également conçu est présenté séparément car il constitue un livrable technique à part entière.',
+      introduction: 'Projet de fin d\'année réalisé en équipe de trois au sein de "Furious Ducks", une agence digitale fictive mise en situation dans le cadre de ma formation. Le client, "Thé Tip Top", est lui aussi fictif, mais l\'ensemble du dossier (cahier des charges, spécifications techniques, benchmark concurrentiel, stratégie et code) a été traité jusqu\'à la mise en ligne du site pour la soutenance.\n\nLa demande : à l\'occasion de l\'ouverture d\'une dixième boutique, digitaliser un jeu-concours "100% gagnant" déclenché par un acte d\'achat en boutique (code ticket à 10 caractères saisi en ligne, gain instantané), tout en profitant de l\'opération pour refondre l\'identité visuelle de la marque et construire une stratégie d\'acquisition et de fidélisation digitale.\n\nEn tant que **Développeur Lead** de l\'équipe, j\'ai piloté l\'architecture technique et les choix de stack, en binôme avec une cheffe de projet (stratégie marketing digitale) et un UX/UI designer. Ma partie de ce dossier porte sur la conception du backend, du frontend et de l\'infrastructure de la plateforme ; le [workflow CI/CD industrialisé de l\'agence](/projects/furious-ducks-cicd) que j\'ai également conçu est présenté séparément car il est un livrable technique à part.',
       features: [
         'Mécanique de jeu-concours :',
         '  • Génération et attribution de 500 000 codes tickets uniques à 10 caractères',
@@ -388,7 +387,7 @@ export const projects: Project[] = [
     technologies: ['Docker', 'Jenkins', 'GitLab CE', 'Traefik', 'Harbor', 'SonarQube', 'Prometheus', 'Grafana', 'Loki', 'Restic'],
     category: 'web',
     detailedContent: {
-      introduction: 'Second volet du projet de fin d\'année mené au sein de l\'agence fictive "Furious Ducks", cette fois côté organisation interne plutôt que côté client.\n\nLe constat de départ : une agence de 45 collaborateurs qui a grandi plus vite que ses pratiques de production. Sans versionning centralisé, sans backups automatisés et sans tests, chaque mise en production manuelle concentre un risque d\'erreur humaine, et les anomalies ne remontent qu\'une fois en production. La direction a confié à l\'équipe une mission en deux volets : faire évoluer la méthodologie de gestion de projet (du cycle en V vers l\'Agile Scrum) et concevoir un **workflow de production industrialisé, entièrement basé sur Docker**, capable de couvrir tous les projets de l\'agence quelle qu\'en soit la nature.\n\nEn tant que **Développeur Lead**, j\'ai conçu l\'architecture du workflow et justifié l\'ensemble des choix techniques. Le projet [Thé Tip Top](/projects/furious-ducks-thetiptop) a servi de projet pilote pour éprouver ce workflow dans des conditions réelles avant sa généralisation à l\'agence.',
+      introduction: 'Second volet du projet de fin d\'année mené au sein de l\'agence fictive "Furious Ducks", cette fois côté organisation interne plutôt que côté client.\n\nLe constat de départ : une agence de 45 collaborateurs qui a grandi plus vite que ses pratiques de production. Sans versioning centralisé, sans backups automatisés et sans tests, chaque mise en production manuelle concentre un risque d\'erreur humaine, et les anomalies ne remontent qu\'une fois en production. La direction a confié à l\'équipe une mission en deux volets : faire évoluer la méthodologie de gestion de projet (du cycle en V vers l\'Agile Scrum) et concevoir un **workflow de production industrialisé, entièrement basé sur Docker**, capable de couvrir tous les projets de l\'agence quelle qu\'en soit la nature.\n\nEn tant que **Développeur Lead**, j\'ai conçu l\'architecture du workflow et justifié l\'ensemble des choix techniques. Le projet [Thé Tip Top](/projects/furious-ducks-thetiptop) a servi de projet pilote pour éprouver ce workflow dans des conditions réelles avant sa généralisation à l\'agence.',
       features: [
         'Pipeline CI/CD automatisé de bout en bout :',
         '  • Déclenchement automatique à chaque push/merge via webhooks GitLab',
