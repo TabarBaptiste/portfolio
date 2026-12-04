@@ -16,6 +16,8 @@ export interface Chantier {
   problem: string[];
   sections: CdvmSection[];
   result: string;
+  // Renvoi optionnel vers la fiche du même travail dans la section Projets.
+  link?: { href: string; label: string };
 }
 
 export const intro = {
@@ -80,6 +82,13 @@ export const glossaire: GlossaireEntry[] = [
     match: ['MariaDB'],
     definition:
       'Système de gestion de base de données relationnelle utilisé par les applications du CDVM, compatible avec MySQL.',
+  },
+  {
+    term: 'DAO',
+    slug: 'dao',
+    match: ['DAO'],
+    definition:
+      "Data Access Object : classe PHP qui fait le lien entre le code d'une application et une table de base de données. Elle regroupe les lectures et les écritures sur cette table.",
   },
   {
     term: 'Active Directory / LDAP',
@@ -307,6 +316,46 @@ export const chantiers: Chantier[] = [
     result:
       "La migration a été menée sur l'ensemble du parc concerné, quinze fichiers, répartis sur neuf applications différentes, plus le moteur Belight, de façon uniforme et vérifiable. Le parc applicatif est sorti d'une dépendance abandonnée depuis neuf ans.",
   },
+  {
+    slug: 'php-dao-generator',
+    index: '06',
+    title: 'PHP DAO Generator',
+    tagline: 'Générer les DAO depuis la base de données',
+    tags: ['TypeScript', 'VSCode', 'Sentry', 'GitHub Actions', 'semantic-release'],
+    problem: [
+      "Dans toute l'architecture PHP interne, l'accès aux données passe par des **DAO**, une classe par table. Les écrire à la main est répétitif, et les erreurs s'y glissent facilement. Mon maître d'apprentissage m'a demandé d'automatiser cette tâche.",
+    ],
+    sections: [
+      {
+        title: 'Une extension VSCode branchée sur la base',
+        paragraphs: [
+          "J'ai développé en TypeScript une extension VSCode. Un formulaire intégré enregistre la connexion à un serveur de base de données, et la barre latérale affiche les bases, les schémas et les tables. On choisit une table, l'extension génère le DAO.",
+          "Les mots de passe des serveurs restent stockés en local, chiffrés en AES-256-CBC avec une clé dérivée par scrypt.",
+        ],
+      },
+      {
+        title: 'Le code généré',
+        paragraphs: [
+          "Chaque DAO contient les attributs typés de la table, leurs accesseurs et les quatre méthodes CRUD (`read`, `insert`, `update`, `delete`), documentées en PHPDoc. La structure est la même pour tous les fichiers, quelle que soit la personne qui lance la génération.",
+          "L'extension doit aussi savoir où écrire le fichier. Elle cherche dans l'espace de travail le projet PHP qui porte le nom de la base. Si aucun dossier ne correspond exactement, une distance de Levenshtein désigne le plus proche.",
+          "Régénérer un DAO existant demande un choix explicite. Le mode *Sauvegarder* copie l'ancien fichier dans `backup/` avant de l'écraser, le mode *Écraser* le remplace directement. Le numéro de version du fichier monte à chaque génération (`1.00`, `1.10`, `1.20`), ce qui garde une trace des changements.",
+        ],
+      },
+      {
+        title: 'Publication et suivi des erreurs',
+        paragraphs: [
+          "Trois workflows GitHub Actions encadrent le dépôt : une première revue automatique des pull requests, des contrôles de qualité (titre au format Conventional Commits, `tsc --noEmit`), et une release qui construit l'extension, la package avec `vsce` et la publie sur le Marketplace VSCode via semantic-release.",
+          "Sentry remonte les erreurs rencontrées par les utilisateurs, ce qui permet de les corriger vite.",
+        ],
+      },
+    ],
+    result:
+      "Un DAO se génère en quelques secondes depuis une table, avec la même structure à chaque fois. L'extension est publiée sur le Marketplace VSCode.",
+    link: {
+      href: '/projects/dao-generator/',
+      label: 'Voir la fiche du projet',
+    },
+  },
 ];
 
 export const principes = [
@@ -324,7 +373,7 @@ export const principes = [
   },
   {
     title: "L'outil doit être là où sont les gens",
-    body: "Chaque outil a été ramené dans Belight ou dans Liste Serveur, pas laissé en script isolé.",
+    body: "Chaque outil a été ramené dans Belight, dans Liste Serveur ou dans VSCode, pas laissé en script isolé.",
   },
   {
     title: 'Ne jamais détruire sans confirmation ni filet',
@@ -333,4 +382,4 @@ export const principes = [
 ];
 
 export const conclusion =
-  "Cinq gestes manuels sont devenus des outils accessibles à toute l'équipe, sans élargir les droits du compte Apache.";
+  "Six gestes manuels sont devenus des outils accessibles à toute l'équipe, sans élargir les droits du compte Apache.";

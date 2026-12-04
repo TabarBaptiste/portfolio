@@ -132,7 +132,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
       <div class="max-w-3xl mx-auto reveal">
         <div class="card p-6">
           <h2 class="font-mono text-xs uppercase tracking-wider text-ink-500 dark:text-ink-300 mb-4">
-            Cinq chantiers
+            Six chantiers
           </h2>
           <ol class="space-y-2">
             {chantiers.map((chantier) => (
@@ -224,6 +224,15 @@ const formatTextPlain = (text: string) => baseFormat(text);
               set:html={formatText(chantier.result)}
             />
           </div>
+
+          {chantier.link && (
+            <div class="reveal mt-4">
+              <Button href={chantier.link.href} variant="outline" size="sm">
+                {chantier.link.label}
+                <Icon name="heroicons:arrow-right" class="w-4 h-4 ml-2" aria-hidden="true" />
+              </Button>
+            </div>
+          )}
         </div>
       </section>
     ))}

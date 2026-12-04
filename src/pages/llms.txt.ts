@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
 ## Pages
 
 - [Accueil](${siteUrl}/): présentation, projets, parcours, compétences et contact
-- [Travaux au Conseil départemental du Val-de-Marne](${siteUrl}/cdvm/): cinq chantiers d'outillage du cycle de vie applicatif
+- [Travaux au Conseil départemental du Val-de-Marne](${siteUrl}/cdvm/): six chantiers d'outillage du cycle de vie applicatif
 
 ## Projets
 
