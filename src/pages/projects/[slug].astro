@@ -66,7 +66,7 @@ const formatText = (text: string) =>
     <section class="px-4 md:px-8 pt-36 pb-12">
       <div class="max-w-3xl mx-auto">
         <!-- Fil d'Ariane -->
-        <nav aria-label="Fil d'Ariane" class="mb-8 reveal">
+        <nav aria-label="Fil d'Ariane" class="mb-8">
           <a
             href={`/#${project.slug}`}
             class="inline-flex items-center gap-1.5 font-mono text-sm text-ink-500 dark:text-ink-300 hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
@@ -76,16 +76,16 @@ const formatText = (text: string) =>
           </a>
         </nav>
 
-        <h1 class="font-display text-4xl md:text-6xl leading-[1.1] text-ink-900 dark:text-ink-50 mb-6 reveal">
+        <h1 class="font-display text-4xl md:text-6xl leading-[1.1] text-ink-900 dark:text-ink-50 mb-6">
           {project.title}
         </h1>
 
-        <p class="text-lg text-ink-500 dark:text-ink-300 leading-relaxed mb-6 reveal">
+        <p class="text-lg text-ink-500 dark:text-ink-300 leading-relaxed mb-6">
           {project.description}
         </p>
 
         <!-- Stack -->
-        <div class="flex flex-wrap gap-2 mb-8 reveal">
+        <div class="flex flex-wrap gap-2 mb-8">
           {project.technologies.map((tech) => (
             <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-ink-50 text-ink-600 border border-ink-200 dark:bg-night-card dark:text-ink-200 dark:border-night-border">
               {tech}
@@ -94,7 +94,7 @@ const formatText = (text: string) =>
         </div>
 
         <!-- Actions -->
-        <div class="flex flex-wrap gap-3 reveal">
+        <div class="flex flex-wrap gap-3">
           {project.demo && (
             <Button href={project.demo} variant="primary" size="sm">
               <Icon name="heroicons:arrow-top-right-on-square" class="w-4 h-4 mr-2" aria-hidden="true" />
@@ -110,7 +110,7 @@ const formatText = (text: string) =>
         </div>
 
         {project.image && (
-          <div class="mt-12 reveal card p-0 overflow-hidden">
+          <div class="mt-12 card p-0 overflow-hidden">
             <img
               src={project.image}
               alt={`Aperçu du projet ${project.title}`}

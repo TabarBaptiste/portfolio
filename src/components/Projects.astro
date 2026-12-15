@@ -10,7 +10,8 @@ const daoGenerator = bySlug("dao-generator");
 const interfaceSvn = bySlug("interface-svn");
 const theTipTop = bySlug("furious-ducks-thetiptop");
 const furiousDucksCicd = bySlug("furious-ducks-cicd");
-const compactProjects = [bySlug("beroli"), bySlug("rjweb")];
+const beroli = bySlug("beroli");
+const rjweb = bySlug("rjweb");
 
 // Nombre d'installations de l'extension VSCode, récupéré au build (fallback silencieux)
 let marketplaceInstalls: number | null = null;
@@ -77,17 +78,14 @@ try {
 
             <div class="p-6">
                 <div class="flex flex-wrap items-center gap-3 mb-4">
-                    <span class="status-badge">
-                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 dark:bg-green-400" aria-hidden="true"></span>
-                        En production
-                    </span>
+                    <span class="status-badge">Projet client</span>
                     <span class="tech-label">NestJS · Next.js · Prisma · Stripe Connect</span>
                 </div>
                 <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
-                    Plateforme de réservation full-stack
+                    Aly dous'heure
                 </h3>
-                <p class="text-ink-500 dark:text-ink-300 text-sm leading-relaxed mb-4">
-                    Développée en autonomie pour une cliente : réservation en temps réel,
+                <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4">
+                    Plateforme de réservation full-stack développée en autonomie pour une cliente : réservation en temps réel,
                     paiement Stripe Connect, tableau de bord statistiques, CI/CD et
                     déploiement automatisé. La cliente gère aujourd'hui son activité seule.
                 </p>
@@ -111,7 +109,7 @@ try {
             <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
                 PHP DAO Generator
             </h3>
-            <p class="text-ink-500 dark:text-ink-300 text-sm leading-relaxed mb-4 flex-1">
+            <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4 flex-1">
                 Extension VSCode qui génère les fichiers DAO à partir des tables
                 d'une base de données. Développée pour mon équipe au Conseil
                 Départemental, avec CI/CD complet et monitoring Sentry.
@@ -141,7 +139,7 @@ try {
             <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
                 Workflow CI/CD industrialisé
             </h3>
-            <p class="text-ink-500 dark:text-ink-300 text-sm leading-relaxed mb-4 flex-1">
+            <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4 flex-1">
                 Conception d'un workflow Docker complet pour une agence fictive de 45
                 collaborateurs : pipelines Jenkins automatisés, registry Harbor,
                 monitoring Prometheus/Grafana et backups sur trois environnements.
@@ -179,7 +177,7 @@ try {
                 <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
                     Plateforme de jeu-concours full-TypeScript
                 </h3>
-                <p class="text-ink-500 dark:text-ink-300 text-sm leading-relaxed mb-4">
+                <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4">
                     Développeur lead d'une équipe de trois, architecture et
                     développement d'une plateforme pensée pour 500 000 codes uniques et des
                     pics de trafic imprévisibles, avec stratégie de tests &agrave; quatre niveaux
@@ -205,7 +203,7 @@ try {
             <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
                 Interface web de gestion SVN
             </h3>
-            <p class="text-ink-500 dark:text-ink-300 text-sm leading-relaxed mb-4 flex-1">
+            <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4 flex-1">
                 Centralise la gestion des dépôts SVN depuis le navigateur pour toute
                 l'équipe, avec un script wrapper sécurisé côté serveur pour éviter
                 d'ouvrir les droits Apache sur les scripts sensibles.
@@ -216,29 +214,52 @@ try {
             </div>
         </a>
 
-        <!-- Autres projets, en rangées compactes -->
-        <div class="reveal md:col-span-2 card divide-y divide-ink-200 dark:divide-night-border" style="transition: opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s">
-            {compactProjects.map((project) => (
-                <a
-                    id={project.slug}
-                    href={`/projects/${project.slug}/`}
-                    class="flex items-center gap-4 px-6 py-4 group scroll-mt-28 hover:bg-ink-50 dark:hover:bg-night-bg first:rounded-t-2xl last:rounded-b-2xl transition-colors"
-                >
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-medium text-ink-900 dark:text-ink-50 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors truncate">
-                            {project.title}
-                        </h3>
-                        <p class="tech-label mt-0.5 truncate">
-                            {project.technologies.slice(0, 4).join(" · ")}
-                        </p>
-                    </div>
-                    <Icon
-                        name="heroicons:arrow-right"
-                        class="w-4 h-4 flex-shrink-0 text-ink-500 dark:text-ink-300 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                    />
-                </a>
-            ))}
-        </div>
+        <!-- Beroli : application mobile Flutter -->
+        <a
+            id={beroli.slug}
+            href={`/projects/${beroli.slug}/`}
+            class="reveal scroll-mt-28 card p-6 flex flex-col group hover:border-ink-300 dark:hover:border-ink-600 transition-colors" style="transition: opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s"
+        >
+            <div class="flex items-center justify-between mb-5">
+                <Icon name="heroicons:device-phone-mobile" class="w-8 h-8 text-accent-600 dark:text-accent-300" aria-hidden="true" />
+                <span class="status-badge">Application mobile</span>
+            </div>
+            <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
+                Beroli
+            </h3>
+            <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4 flex-1">
+                Application de gestion des interventions terrain pour les techniciens
+                d'une entreprise : authentification sécurisée et synchronisation en
+                temps réel des données avec Firebase.
+            </p>
+            <div class="flex items-center justify-between">
+                <span class="tech-label">Flutter · Dart · Firebase</span>
+                <Icon name="heroicons:arrow-right" class="w-4 h-4 text-accent-600 dark:text-accent-300 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </div>
+        </a>
+
+        <!-- RjWeb : plateforme communautaire (stage 2023) -->
+        <a
+            id={rjweb.slug}
+            href={`/projects/${rjweb.slug}/`}
+            class="reveal scroll-mt-28 card p-6 flex flex-col group hover:border-ink-300 dark:hover:border-ink-600 transition-colors" style="transition: opacity 0.6s ease-out 0.3s, transform 0.6s ease-out 0.3s"
+        >
+            <div class="flex items-center justify-between mb-5">
+                <Icon name="heroicons:user-group" class="w-8 h-8 text-accent-600 dark:text-accent-300" aria-hidden="true" />
+                <span class="status-badge">Stage · 2023</span>
+            </div>
+            <h3 class="text-xl font-semibold text-ink-900 dark:text-ink-50 mb-2 group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
+                RjWeb
+            </h3>
+            <p class="text-ink-500 dark:text-ink-300 text-[0.9375rem] leading-relaxed mb-4 flex-1">
+                Plateforme communautaire pour le quartier Hilard à Laval :
+                inscriptions aux évènements, newsletter automatisée, gestion des
+                participants et espace administrateur.
+            </p>
+            <div class="flex items-center justify-between">
+                <span class="tech-label">PHP · JavaScript · MySQL</span>
+                <Icon name="heroicons:arrow-right" class="w-4 h-4 text-accent-600 dark:text-accent-300 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </div>
+        </a>
     </div>
 </Section>

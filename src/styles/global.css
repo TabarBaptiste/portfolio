@@ -70,12 +70,12 @@
 
     /* Étiquette technique en monospace */
     .tech-label {
-        @apply font-mono text-xs text-ink-500 dark:text-ink-300;
+        @apply font-mono text-[0.8125rem] text-ink-600 dark:text-ink-200;
     }
 
     /* Badge de statut (en production, publié…) */
     .status-badge {
-        @apply inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md;
+        @apply inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide px-2.5 py-1 rounded-md;
         @apply bg-accent-50 text-accent-600 dark:bg-accent-900 dark:text-accent-200;
     }
 
@@ -91,6 +91,13 @@
 
     .link-underline:hover {
         background-size: 100% 1px;
+    }
+}
+
+/* Transition en fondu entre les pages du site (navigation de même origine) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
     }
 }
 
