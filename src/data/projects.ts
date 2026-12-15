@@ -479,7 +479,7 @@ export const projects: Project[] = [
     image: '',
     technologies: ['Flutter', 'Dart', 'Firebase'],
     github: 'https://github.com/matbel91765/beroli',
-    demo: 'https://www.canva.com/design/DAF-QIOEFEw/H_RNdqkVg2smDcXOgbXX9w/edit',
+    demo: 'https://www.canva.com/design/DAF-QIOEFEw/Hb1j0QiRgpWCUF9E9B322Q/view',
     demoLabel: 'Voir la présentation Canva',
     category: 'mobile'
   },
