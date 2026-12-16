@@ -114,6 +114,20 @@ const jsonLd = JSON.stringify([
             })();
         </script>
 
+        <!-- Pré-rendu des pages projet au survol d'une carte (navigation quasi instantanée) -->
+        <script
+            type="speculationrules"
+            is:inline
+            set:html={JSON.stringify({
+                prerender: [
+                    {
+                        where: { href_matches: "/projects/*" },
+                        eagerness: "moderate",
+                    },
+                ],
+            })}
+        />
+
         <!-- Open Graph -->
         <meta property="og:type" content={ogType} />
         <meta property="og:url" content={canonicalUrl} />
@@ -194,7 +208,12 @@ const jsonLd = JSON.stringify([
 
                 var choice = localStorage.getItem(CONSENT_KEY);
                 if (choice === "granted") {
-                    loadAnalytics();
+                    // Page pré-rendue en arrière-plan : on attend l'affichage réel pour mesurer la visite
+                    if (document.prerendering) {
+                        document.addEventListener("prerenderingchange", loadAnalytics, { once: true });
+                    } else {
+                        loadAnalytics();
+                    }
                 } else if (choice === null && banner) {
                     banner.classList.remove("hidden");
                     // Réserve la hauteur du bandeau en bas de page pour qu'il ne masque aucun contenu
