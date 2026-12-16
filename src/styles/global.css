@@ -4,14 +4,14 @@
 
 @layer base {
     html {
-        scroll-behavior: smooth;
         /* Les ancres s'arrêtent sous le header fixe */
         scroll-padding-top: 6rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
+    /* Classe ajoutée après le chargement (voir Layout) pour ne pas animer l'ancre d'arrivée */
+    @media (prefers-reduced-motion: no-preference) {
+        html.smooth-scroll {
+            scroll-behavior: smooth;
         }
     }
 
@@ -96,7 +96,7 @@
                 transition: none;
                 animation: apparition linear both;
                 animation-timeline: view();
-                animation-range: entry 0% entry 40%;
+                animation-range: entry 0% entry 80%;
             }
         }
     }
@@ -104,7 +104,7 @@
     @keyframes apparition {
         from {
             opacity: 0;
-            translate: 0 24px;
+            translate: 0 56px;
         }
     }
 

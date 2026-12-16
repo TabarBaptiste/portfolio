@@ -236,6 +236,15 @@ const jsonLd = JSON.stringify([
         `} />
 
         <script>
+            // Défilement doux activé après le chargement : le saut vers une ancre à l'arrivée
+            // sur la page (ex. /#projects depuis une page projet) reste instantané, sinon le
+            // fondu entre pages montre d'abord le haut de page puis un scroll automatique.
+            window.addEventListener("load", () => {
+                requestAnimationFrame(() => document.documentElement.classList.add("smooth-scroll"));
+            });
+        </script>
+
+        <script>
             // Animations au scroll (Intersection Observer)
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
