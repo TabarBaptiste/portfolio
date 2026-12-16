@@ -4,39 +4,60 @@
 
 @layer base {
     html {
-        scroll-behavior: smooth;
         /* Les ancres s'arrêtent sous le header fixe */
         scroll-padding-top: 6rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
+    /* Classe ajoutée après le chargement (voir Layout) pour ne pas animer l'ancre d'arrivée */
+    @media (prefers-reduced-motion: no-preference) {
+        html.smooth-scroll {
+            scroll-behavior: smooth;
         }
     }
 
-    body {
-        @apply bg-paper text-ink-800 font-sans antialiased;
+    /* Thème : color-scheme suit la classe .dark (bascule manuelle) et assortit
+       les éléments natifs (barres de défilement, champs) ; light-dark() choisit
+       ensuite la bonne couleur d'une seule ligne. */
+    :root {
+        color-scheme: light;
     }
 
-    .dark body {
-        @apply bg-night-bg text-ink-100;
+    :root.dark {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply font-sans antialiased;
+        background-color: light-dark(theme('colors.paper.DEFAULT'), theme('colors.night.bg'));
+        color: light-dark(theme('colors.ink.800'), theme('colors.ink.100'));
     }
 
     ::selection {
-        @apply bg-accent-200 text-accent-900;
-    }
-
-    .dark ::selection {
-        @apply bg-accent-700 text-accent-50;
+        background-color: light-dark(theme('colors.accent.200'), theme('colors.accent.700'));
+        color: light-dark(theme('colors.accent.900'), theme('colors.accent.50'));
     }
 
     :focus-visible {
-        @apply outline-none ring-2 ring-accent-400 ring-offset-2 ring-offset-paper;
+        @apply outline-none ring-2 ring-accent-400 ring-offset-2;
+        --tw-ring-offset-color: light-dark(theme('colors.paper.DEFAULT'), theme('colors.night.bg'));
     }
 
-    .dark :focus-visible {
-        @apply ring-offset-night-bg;
+    /* Titres équilibrés sur plusieurs lignes, pas de mot orphelin en fin de paragraphe */
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    /* Le champ texte grandit avec la saisie, sans script */
+    textarea {
+        field-sizing: content;
+        min-height: 6lh;
+        max-height: 16lh;
     }
 }
 
@@ -62,26 +83,55 @@
         }
     }
 
+    /* Navigateurs compatibles : l'apparition est pilotée par le scroll en CSS pur
+       (le navigateur s'en charge hors du thread principal). On coupe alors la
+       transition ci-dessus pour ne pas cumuler les deux effets ; ailleurs, la
+       version Intersection Observer reste en place. */
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal,
+            .reveal.active {
+                opacity: 1;
+                transform: none;
+                transition: none;
+                animation: apparition linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 80%;
+            }
+        }
+    }
+
+    @keyframes apparition {
+        from {
+            opacity: 0;
+            translate: 0 56px;
+        }
+    }
+
     /* Carte standard */
     .card {
-        @apply bg-paper-card border border-ink-200 rounded-2xl;
-        @apply dark:bg-night-card dark:border-night-border;
+        @apply border rounded-2xl;
+        background-color: light-dark(theme('colors.paper.card'), theme('colors.night.card'));
+        border-color: light-dark(theme('colors.ink.200'), theme('colors.night.border'));
     }
 
     /* Étiquette technique en monospace */
     .tech-label {
-        @apply font-mono text-[0.8125rem] text-ink-600 dark:text-ink-200;
+        @apply font-mono text-[0.8125rem];
+        color: light-dark(theme('colors.ink.600'), theme('colors.ink.200'));
     }
 
     /* Badge de statut (en production, publié…) */
     .status-badge {
         @apply inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide px-2.5 py-1 rounded-md;
-        @apply bg-accent-50 text-accent-600 dark:bg-accent-900 dark:text-accent-200;
+        background-color: light-dark(theme('colors.accent.50'), theme('colors.accent.900'));
+        color: light-dark(theme('colors.accent.600'), theme('colors.accent.200'));
     }
 
     /* Lien texte avec soulignement animé */
     .link-underline {
-        @apply relative text-accent-600 dark:text-accent-300;
+        @apply relative;
+        color: light-dark(theme('colors.accent.600'), theme('colors.accent.300'));
         background-image: linear-gradient(currentColor, currentColor);
         background-size: 0% 1px;
         background-position: 0 100%;
@@ -101,6 +151,75 @@
     }
 }
 
+/* Bannière de consentement : entrée et sortie animées en CSS pur.
+   @starting-style donne l'état de départ à l'apparition ; l'état .hidden sert
+   d'arrivée à la sortie, avec display animable (allow-discrete). */
+@media (prefers-reduced-motion: no-preference) {
+    #consent-banner {
+        transition: opacity 0.35s ease-out, translate 0.35s ease-out, display 0.35s allow-discrete;
+
+        @starting-style {
+            opacity: 0;
+            translate: 0 100%;
+        }
+    }
+
+    #consent-banner.hidden {
+        opacity: 0;
+        translate: 0 100%;
+    }
+}
+
+/* Menu mobile : popover natif (fermeture au clic extérieur et à Échap, retour du
+   focus au bouton), placé sous la pilule de navigation par l'ancrage CSS. */
+#mobile-menu {
+    position: fixed;
+    inset: auto;
+    top: 4.5rem;
+    right: 1rem;
+    margin: 0;
+}
+
+@supports (position-area: bottom) {
+    .nav-anchor {
+        anchor-name: --nav-anchor;
+    }
+
+    #mobile-menu {
+        position-anchor: --nav-anchor;
+        position-area: bottom span-left;
+        position-try-fallbacks: flip-block;
+        top: auto;
+        right: auto;
+        margin-top: 0.5rem;
+    }
+}
+
+#menu-icon-close,
+header:has(#mobile-menu:popover-open) #menu-icon-open {
+    display: none;
+}
+
+header:has(#mobile-menu:popover-open) #menu-icon-close {
+    display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #mobile-menu {
+        transition: opacity 0.2s ease-out, translate 0.2s ease-out, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+
+        @starting-style {
+            opacity: 0;
+            translate: 0 -0.5rem;
+        }
+    }
+
+    #mobile-menu:not(:popover-open) {
+        opacity: 0;
+        translate: 0 -0.5rem;
+    }
+}
+
 /* Barre de défilement discrète */
 ::-webkit-scrollbar {
     width: 10px;
@@ -111,12 +230,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    @apply bg-ink-300 dark:bg-ink-600;
+    background-color: light-dark(theme('colors.ink.300'), theme('colors.ink.600'));
     border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    @apply bg-ink-400 dark:bg-ink-500;
+    background-color: light-dark(theme('colors.ink.400'), theme('colors.ink.500'));
 }
 
 /* Interactions tactiles */
