@@ -4,14 +4,14 @@
 
 @layer base {
     html {
+        scroll-behavior: smooth;
         /* Les ancres s'arrêtent sous le header fixe */
         scroll-padding-top: 6rem;
     }
 
-    /* Classe ajoutée après le chargement (voir Layout) pour ne pas animer l'ancre d'arrivée */
-    @media (prefers-reduced-motion: no-preference) {
-        html.smooth-scroll {
-            scroll-behavior: smooth;
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
         }
     }
 
@@ -62,51 +62,6 @@
 }
 
 @layer components {
-
-    /* Apparition au scroll */
-    .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-
-    .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .reveal {
-            opacity: 1;
-            transform: none;
-            transition: none;
-        }
-    }
-
-    /* Navigateurs compatibles : l'apparition est pilotée par le scroll en CSS pur
-       (le navigateur s'en charge hors du thread principal). On coupe alors la
-       transition ci-dessus pour ne pas cumuler les deux effets ; ailleurs, la
-       version Intersection Observer reste en place. */
-    @supports (animation-timeline: view()) {
-        @media (prefers-reduced-motion: no-preference) {
-            .reveal,
-            .reveal.active {
-                opacity: 1;
-                transform: none;
-                transition: none;
-                animation: apparition linear both;
-                animation-timeline: view();
-                animation-range: entry 0% entry 80%;
-            }
-        }
-    }
-
-    @keyframes apparition {
-        from {
-            opacity: 0;
-            translate: 0 56px;
-        }
-    }
 
     /* Carte standard */
     .card {
