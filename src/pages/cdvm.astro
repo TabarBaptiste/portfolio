@@ -69,7 +69,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
     <!-- En-tête -->
     <section class="px-4 md:px-8 pt-36 pb-12">
       <div class="max-w-3xl mx-auto">
-        <nav aria-label="Fil d'Ariane" class="mb-8 reveal">
+        <nav aria-label="Fil d'Ariane" class="mb-8">
           <a
             href="/#experience"
             class="inline-flex items-center gap-1.5 font-mono text-sm text-ink-500 dark:text-ink-300 hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
@@ -79,19 +79,19 @@ const formatTextPlain = (text: string) => baseFormat(text);
           </a>
         </nav>
 
-        <p class="reveal font-mono text-xs uppercase tracking-wider text-accent-600 dark:text-accent-300 mb-4">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent-600 dark:text-accent-300 mb-4">
           {intro.eyebrow}
         </p>
 
-        <h1 class="font-display text-4xl md:text-6xl leading-[1.1] text-ink-900 dark:text-ink-50 mb-5 reveal">
+        <h1 class="font-display text-4xl md:text-6xl leading-[1.1] text-ink-900 dark:text-ink-50 mb-5">
           {intro.title}
         </h1>
 
-        <p class="reveal font-mono text-sm text-ink-500 dark:text-ink-300 mb-10">
+        <p class="font-mono text-sm text-ink-500 dark:text-ink-300 mb-10">
           {intro.period}
         </p>
 
-        <div class="space-y-4 reveal">
+        <div class="space-y-4">
           {intro.paragraphs.map((paragraph) => (
             <p
               class="text-ink-600 dark:text-ink-200 leading-relaxed"
@@ -104,7 +104,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
 
     <!-- Glossaire -->
     <section class="px-4 md:px-8 pb-4">
-      <div class="max-w-3xl mx-auto reveal">
+      <div class="max-w-3xl mx-auto">
         <details class="card p-0 overflow-hidden group">
           <summary class="cursor-pointer px-6 py-4 font-mono text-xs uppercase tracking-wider text-ink-500 dark:text-ink-300 flex items-center justify-between hover:bg-ink-50 dark:hover:bg-night-bg transition-colors">
             Glossaire des termes techniques
@@ -129,7 +129,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
 
     <!-- Sommaire -->
     <section class="px-4 md:px-8 pb-4">
-      <div class="max-w-3xl mx-auto reveal">
+      <div class="max-w-3xl mx-auto">
         <div class="card p-6">
           <h2 class="font-mono text-xs uppercase tracking-wider text-ink-500 dark:text-ink-300 mb-4">
             Six chantiers
@@ -161,7 +161,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
       <section id={chantier.slug} class="px-4 md:px-8 py-12 scroll-mt-28">
         <div class="max-w-3xl mx-auto">
           <!-- Titre du chantier -->
-          <div class="reveal border-t border-ink-200 dark:border-night-border pt-10 mb-8">
+          <div class="border-t border-ink-200 dark:border-night-border pt-10 mb-8">
             <p class="font-mono text-xs text-ink-500 dark:text-ink-300 mb-3">
               Chantier {chantier.index}
             </p>
@@ -181,7 +181,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
           </div>
 
           <!-- Le problème -->
-          <div class="reveal mb-10 pl-5 border-l-2 border-ink-200 dark:border-night-border">
+          <div class="mb-10 pl-5 border-l-2 border-ink-200 dark:border-night-border">
             <h3 class="font-mono text-xs uppercase tracking-wider text-ink-500 dark:text-ink-300 mb-3">
               Le problème
             </h3>
@@ -198,7 +198,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
           <!-- Ce que j'ai construit -->
           <div class="space-y-10">
             {chantier.sections.map((section) => (
-              <div class="reveal">
+              <div>
                 <h3 class="font-semibold text-lg text-ink-900 dark:text-ink-50 mb-4">
                   {section.title}
                 </h3>
@@ -215,7 +215,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
           </div>
 
           <!-- Résultat -->
-          <div class="reveal card p-6 mt-10">
+          <div class="card p-6 mt-10">
             <h3 class="font-mono text-xs uppercase tracking-wider text-accent-600 dark:text-accent-300 mb-3">
               Résultat concret
             </h3>
@@ -226,7 +226,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
           </div>
 
           {chantier.link && (
-            <div class="reveal mt-4">
+            <div class="mt-4">
               <Button href={chantier.link.href} variant="outline" size="sm">
                 {chantier.link.label}
                 <Icon name="heroicons:arrow-right" class="w-4 h-4 ml-2" aria-hidden="true" />
@@ -240,7 +240,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
     <!-- Principes -->
     <section id="principes" class="px-4 md:px-8 py-12 scroll-mt-28">
       <div class="max-w-3xl mx-auto">
-        <div class="reveal border-t border-ink-200 dark:border-night-border pt-10 mb-8">
+        <div class="border-t border-ink-200 dark:border-night-border pt-10 mb-8">
           <h2 class="font-display text-3xl md:text-4xl text-ink-900 dark:text-ink-50">
             Ce qui relie tout ça
           </h2>
@@ -248,7 +248,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
 
         <div class="space-y-4">
           {principes.map((principe, i) => (
-            <div class="reveal card p-6 flex gap-5">
+            <div class="card p-6 flex gap-5">
               <span class="font-mono text-sm text-ink-500 dark:text-ink-300 pt-0.5">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -266,7 +266,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
         </div>
 
         <p
-          class="reveal mt-10 font-display text-xl md:text-2xl leading-snug text-ink-900 dark:text-ink-50"
+          class="mt-10 font-display text-xl md:text-2xl leading-snug text-ink-900 dark:text-ink-50"
           set:html={formatText(conclusion)}
         />
       </div>
@@ -274,7 +274,7 @@ const formatTextPlain = (text: string) => baseFormat(text);
 
     <!-- Retour -->
     <section class="px-4 md:px-8 py-12">
-      <div class="max-w-3xl mx-auto reveal flex flex-wrap gap-3">
+      <div class="max-w-3xl mx-auto flex flex-wrap gap-3">
         <Button href="/#experience" variant="outline" size="sm">
           <Icon name="heroicons:arrow-left" class="w-4 h-4 mr-2" aria-hidden="true" />
           Retour au parcours

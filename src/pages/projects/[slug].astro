@@ -128,8 +128,8 @@ const formatText = (text: string) =>
     {project.slug === 'beroli' && (
       <section class="px-4 md:px-8 py-12">
         <div class="max-w-content mx-auto">
-          <h2 class="font-display text-3xl text-ink-900 dark:text-ink-50 mb-6 reveal">Présentation complète</h2>
-          <div class="card p-3 reveal">
+          <h2 class="font-display text-3xl text-ink-900 dark:text-ink-50 mb-6">Présentation complète</h2>
+          <div class="card p-3">
             <iframe
               src="https://www.canva.com/design/DAF-QIOEFEw/Hb1j0QiRgpWCUF9E9B322Q/view?embed"
               class="w-full h-[600px] md:h-[800px] rounded-xl border-0"
@@ -148,7 +148,7 @@ const formatText = (text: string) =>
         <div class="max-w-3xl mx-auto space-y-16">
           <!-- Contexte -->
           {project.detailedContent.introduction && (
-            <div class="reveal">
+            <div>
               <h2 class="font-display text-2xl md:text-3xl text-ink-900 dark:text-ink-50 mb-6">Contexte</h2>
               {project.detailedContent.introduction.split('\n\n').map(paragraph => (
                 <p class="text-ink-600 dark:text-ink-200 leading-relaxed mb-4 last:mb-0" set:html={formatText(paragraph)} />
@@ -158,7 +158,7 @@ const formatText = (text: string) =>
 
           <!-- Fonctionnalités -->
           {project.detailedContent.features && (
-            <div class="reveal">
+            <div>
               <h2 class="font-display text-2xl md:text-3xl text-ink-900 dark:text-ink-50 mb-6">Ce que fait l'application</h2>
               <ul class="space-y-2.5">
                 {project.detailedContent.features.map((feature) => (
@@ -179,7 +179,7 @@ const formatText = (text: string) =>
 
           <!-- Décisions techniques -->
           {project.detailedContent.technical && (
-            <div class="reveal">
+            <div>
               <h2 class="font-display text-2xl md:text-3xl text-ink-900 dark:text-ink-50 mb-6">Décisions techniques</h2>
               <div class="space-y-4">
                 {project.detailedContent.technical.map((section) => (
@@ -211,7 +211,7 @@ const formatText = (text: string) =>
 
           <!-- Workflow -->
           {project.detailedContent.workflow && (
-            <div class="reveal">
+            <div>
               <h2 class="font-display text-2xl md:text-3xl text-ink-900 dark:text-ink-50 mb-6">Workflow</h2>
               {project.detailedContent.workflow.split('\n\n').map(paragraph => (
                 <p class="text-ink-600 dark:text-ink-200 leading-relaxed mb-4 last:mb-0 whitespace-pre-line" set:html={formatText(paragraph)} />
@@ -221,7 +221,7 @@ const formatText = (text: string) =>
 
           <!-- Monitoring -->
           {project.detailedContent.monitoring && (
-            <div class="reveal">
+            <div>
               <h2 class="font-display text-2xl md:text-3xl text-ink-900 dark:text-ink-50 mb-6">Monitoring</h2>
               {project.detailedContent.monitoring.split('\n\n').map(paragraph => (
                 <p class="text-ink-600 dark:text-ink-200 leading-relaxed mb-4 last:mb-0 whitespace-pre-line" set:html={formatText(paragraph)} />
@@ -236,7 +236,7 @@ const formatText = (text: string) =>
     {project.screenshots && project.screenshots.length > 0 && (
       <section class="px-4 md:px-8 py-12">
         <div class="max-w-content mx-auto">
-          <h2 class="font-display text-3xl text-ink-900 dark:text-ink-50 mb-8 reveal">Captures d'écran</h2>
+          <h2 class="font-display text-3xl text-ink-900 dark:text-ink-50 mb-8">Captures d'écran</h2>
           <div class="grid md:grid-cols-2 gap-5">
             {(() => {
               // Regrouper les versions light/dark d'une même capture
@@ -265,7 +265,7 @@ const formatText = (text: string) =>
               });
 
               return uniqueScreenshots.map((screenshot) => (
-                <figure class="reveal card p-0 overflow-hidden">
+                <figure class="card p-0 overflow-hidden">
                   <img
                     src={screenshot.path || screenshot.darkPath}
                     data-image-dark={screenshot.darkPath}
@@ -288,7 +288,7 @@ const formatText = (text: string) =>
 
     <!-- Retour -->
     <section class="px-4 md:px-8 py-12">
-      <div class="max-w-3xl mx-auto reveal">
+      <div class="max-w-3xl mx-auto">
         <Button href={`/#${project.slug}`} variant="outline" size="sm">
           <Icon name="heroicons:arrow-left" class="w-4 h-4 mr-2" aria-hidden="true" />
           Retour aux projets
