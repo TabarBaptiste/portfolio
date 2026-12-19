@@ -52,7 +52,7 @@ const gaId = import.meta.env.ID_GOOGLE_ANALYTICS ?? "";
 const siteUrl = "https://portfolio-tabarlabonne.netlify.app";
 // URL canonique propre à chaque page (home, projets, etc.)
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ogImageUrl = new URL("/og.png", siteUrl).href;
+const ogImageUrl = new URL("/og.png?v=2", siteUrl).href;
 
 const jsonLd = JSON.stringify([
     {
