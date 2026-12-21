@@ -312,9 +312,21 @@ export const projects: Project[] = [
     title: 'Furious Ducks - Thé Tip Top : jeu-concours & refonte de marque',
     description: 'Projet de fin d\'année réalisé en groupe de trois au sein d\'une agence fictive : conception et développement d\'une plateforme de jeu-concours "100% gagnant" pour une marque de thé, avec refonte complète de son identité visuelle et stratégie digitale associée. Architecture full-TypeScript (NestJS, Next.js, PostgreSQL) pensée pour absorber 500 000 codes uniques, avec des tests de charge jusqu\'à 500 utilisateurs simultanés.',
     seoDescription: 'Jeu-concours « 100 % gagnant » pour une marque de thé : 500 000 codes uniques, refonte de marque. Architecture NestJS, Next.js, PostgreSQL, Redis.',
-    image: '',
+    image: '/projects/thetiptop/accueil-dark.webp',
+    imageSize: { width: 1600, height: 1000 },
     technologies: ['NestJS', 'Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Docker', 'Cypress', 'K6'],
     category: 'web',
+    screenshots: [
+      { name: 'Page d\'accueil, thème clair ou sombre', path: '/projects/thetiptop/accueil-dark.webp' },
+      { name: 'Page d\'accueil, thème clair ou sombre', path: '/projects/thetiptop/accueil-light.webp' },
+      { name: 'Les lots à gagner', path: '/projects/thetiptop/lots.webp' },
+      { name: 'Le lot affiché après la saisie du code', path: '/projects/thetiptop/gain.webp' },
+      { name: 'Espace client', path: '/projects/thetiptop/espace-client.webp' },
+      { name: 'Espace employé : recherche d\'un ticket et remise du lot', path: '/projects/thetiptop/employe.webp' },
+      { name: 'Tableau de bord administrateur (données de démonstration)', path: '/projects/thetiptop/admin.webp' },
+      { name: 'Tirage du grand prix, bloqué jusqu\'à la fin du jeu (données de démonstration)', path: '/projects/thetiptop/grand-tirage.webp' },
+      { name: 'Réglages d\'accessibilité', path: '/projects/thetiptop/accessibilite.webp' },
+    ],
     detailedContent: {
       introduction: 'Projet de fin d\'année réalisé en équipe de trois au sein de "Furious Ducks", une agence digitale fictive mise en situation dans le cadre de ma formation. Le client, "Thé Tip Top", est lui aussi fictif, mais l\'ensemble du dossier (cahier des charges, spécifications techniques, benchmark concurrentiel, stratégie et code) a été traité jusqu\'à la mise en ligne du site pour la soutenance.\n\nLa demande : à l\'occasion de l\'ouverture d\'une dixième boutique, digitaliser un jeu-concours "100% gagnant" déclenché par un acte d\'achat en boutique (code ticket à 10 caractères saisi en ligne, gain instantané), tout en profitant de l\'opération pour refondre l\'identité visuelle de la marque et construire une stratégie d\'acquisition et de fidélisation digitale.\n\nEn tant que **Développeur Lead** de l\'équipe, j\'ai piloté l\'architecture technique et les choix de stack, en binôme avec une cheffe de projet (stratégie marketing digitale) et un UX/UI designer. Ma partie de ce dossier porte sur la conception du backend, du frontend et de l\'infrastructure de la plateforme ; le [workflow CI/CD industrialisé de l\'agence](/projects/furious-ducks-cicd/) que j\'ai également conçu est présenté séparément car il est un livrable technique à part.',
       features: [
@@ -341,7 +353,7 @@ export const projects: Project[] = [
         {
           title: 'Backend - API REST (NestJS)',
           items: [
-            '**NestJS 10** en **TypeScript**, retenu face à Express/Fastify pour sa structure modulaire imposée (auth, tickets, utilisateurs, gains, statistiques) qui limite la dette technique sur un projet multi-développeurs',
+            '**NestJS 11** en **TypeScript**, retenu face à Express/Fastify pour sa structure modulaire imposée (auth, tickets, utilisateurs, gains, statistiques) qui limite la dette technique sur un projet multi-développeurs',
             '**Prisma** connecté à **PostgreSQL 16**, choisi pour la génération automatique de types à partir du schéma et ses migrations automatiques',
             'Authentification via **Passport.js** (JWT + OAuth2 Google/Facebook)',
             '**Redis** pour le cache des statistiques du dashboard admin, les sessions, le rate limiting et la file d\'attente de synchronisation vers l\'outil d\'emailing',
@@ -351,7 +363,7 @@ export const projects: Project[] = [
         {
           title: 'Frontend - WebApp (Next.js)',
           items: [
-            '**Next.js 14** en App Router, choisi pour le rendu SSR/SSG (référencement de l\'opération pendant toute sa durée) et les Server Components (moins de JS envoyé au mobile, support privilégié de la cible)',
+            '**Next.js 16** en App Router, choisi pour le rendu SSR/SSG (référencement de l\'opération pendant toute sa durée) et les Server Components (moins de JS envoyé au mobile, support privilégié de la cible)',
             '**TailwindCSS** et **Shadcn/ui** pour l\'interface, **Zustand** pour l\'état global et **React Query** pour la synchronisation des données serveur',
             '**React Hook Form** et **Zod** pour les formulaires, en cohérence avec la validation côté serveur'
           ]
