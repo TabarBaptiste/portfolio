@@ -384,7 +384,7 @@ export const projects: Project[] = [
     description: 'Conception d\'un workflow CI/CD complet basé sur Docker pour industrialiser la production d\'une agence digitale fictive de 45 collaborateurs : pipelines automatisés (build, tests, sécurité, déploiement) sur trois environnements, monitoring, backups et transition vers l\'Agile Scrum. Projet de fin d\'année, livré avec sa propre infrastructure déployée pour la soutenance.',
     seoDescription: 'Workflow CI/CD industrialisé sur Docker : Jenkins, GitLab, Harbor, SonarQube, monitoring Prometheus/Grafana et backups Restic sur trois environnements.',
     image: '/projects/furious-ducks/diagrammes/architecture.webp',
-    imageSize: { width: 3006, height: 1940 },
+    imageSize: { width: 2560, height: 1400 },
     technologies: ['Docker', 'Jenkins', 'GitLab CE', 'Traefik', 'Harbor', 'SonarQube', 'Prometheus', 'Grafana', 'Loki', 'Restic'],
     category: 'web',
     screenshots: [
