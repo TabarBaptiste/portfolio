@@ -236,7 +236,7 @@ const formatText = (text: string) =>
     {project.screenshots && project.screenshots.length > 0 && (
       <section class="px-4 md:px-8 py-12">
         <div class="max-w-content mx-auto">
-          <h2 class="font-display text-3xl text-ink-900 dark:text-ink-50 mb-8">Captures d'écran</h2>
+          <h2 class="font-display text-3xl text-ink-900 dark:text-ink-50 mb-8">{project.screenshots.every(s => s.path.includes('/diagrammes/')) ? 'Schémas' : "Captures d'écran"}</h2>
           <div class="grid md:grid-cols-2 gap-5">
             {(() => {
               // Regrouper les versions light/dark d'une même capture
@@ -266,6 +266,19 @@ const formatText = (text: string) =>
 
               return uniqueScreenshots.map((screenshot) => (
                 <figure class="card p-0 overflow-hidden">
+                  {screenshot.path?.includes('/diagrammes/') ? (
+                    <a href={screenshot.path} target="_blank" rel="noopener" aria-label={`${screenshot.name} (ouvrir en grand)`}>
+                  <img
+                    src={screenshot.path || screenshot.darkPath}
+                    data-image-dark={screenshot.darkPath}
+                    data-image-light={screenshot.lightPath}
+                    alt={screenshot.name}
+                    class="w-full h-64 object-contain bg-paper p-3 border-b border-ink-200 dark:border-night-border"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                    </a>
+                  ) : (
                   <img
                     src={screenshot.path || screenshot.darkPath}
                     data-image-dark={screenshot.darkPath}
@@ -275,6 +288,7 @@ const formatText = (text: string) =>
                     loading="lazy"
                     decoding="async"
                   />
+                  )}
                   <figcaption class="px-5 py-3 text-sm text-ink-500 dark:text-ink-300">
                     {screenshot.name}
                   </figcaption>

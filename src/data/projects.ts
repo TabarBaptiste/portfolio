@@ -395,9 +395,19 @@ export const projects: Project[] = [
     title: 'Furious Ducks - Workflow CI/CD industrialisé',
     description: 'Conception d\'un workflow CI/CD complet basé sur Docker pour industrialiser la production d\'une agence digitale fictive de 45 collaborateurs : pipelines automatisés (build, tests, sécurité, déploiement) sur trois environnements, monitoring, backups et transition vers l\'Agile Scrum. Projet de fin d\'année, livré avec sa propre infrastructure déployée pour la soutenance.',
     seoDescription: 'Workflow CI/CD industrialisé sur Docker : Jenkins, GitLab, Harbor, SonarQube, monitoring Prometheus/Grafana et backups Restic sur trois environnements.',
-    image: '',
+    image: '/projects/furious-ducks/diagrammes/architecture.webp',
+    imageSize: { width: 2560, height: 1400 },
     technologies: ['Docker', 'Jenkins', 'GitLab CE', 'Traefik', 'Harbor', 'SonarQube', 'Prometheus', 'Grafana', 'Loki', 'Restic'],
     category: 'web',
+    screenshots: [
+      { name: 'La plateforme en une image', path: '/projects/furious-ducks/diagrammes/vue-ensemble.webp' },
+      { name: 'Une branche, un environnement', path: '/projects/furious-ducks/diagrammes/branches.webp' },
+      { name: 'La production : l\'approbation avant les migrations', path: '/projects/furious-ducks/diagrammes/mise-en-prod.webp' },
+      { name: 'Mise en production Blue/Green', path: '/projects/furious-ducks/diagrammes/blue-green.webp' },
+      { name: 'Les contrôles de sécurité du pipeline', path: '/projects/furious-ducks/diagrammes/securite.webp' },
+      { name: 'Supervision et alertes', path: '/projects/furious-ducks/diagrammes/supervision.webp' },
+      { name: 'Sauvegardes chiffrées', path: '/projects/furious-ducks/diagrammes/sauvegardes.webp' },
+    ],
     detailedContent: {
       introduction: 'Second volet du projet de fin d\'année mené au sein de l\'agence fictive "Furious Ducks", cette fois côté organisation interne plutôt que côté client.\n\nLe constat de départ : une agence de 45 collaborateurs qui a grandi plus vite que ses pratiques de production. Sans versioning centralisé, sans backups automatisés et sans tests, chaque mise en production manuelle concentre un risque d\'erreur humaine, et les anomalies ne remontent qu\'une fois en production. La direction a confié à l\'équipe une mission en deux volets : faire évoluer la méthodologie de gestion de projet (du cycle en V vers l\'Agile Scrum) et concevoir un **workflow de production industrialisé, entièrement basé sur Docker**, capable de couvrir tous les projets de l\'agence quelle qu\'en soit la nature.\n\nEn tant que **Développeur Lead**, j\'ai conçu l\'architecture du workflow et justifié l\'ensemble des choix techniques. Le projet [Thé Tip Top](/projects/furious-ducks-thetiptop/) a servi de projet pilote pour éprouver ce workflow dans des conditions réelles avant sa généralisation à l\'agence.',
       features: [
