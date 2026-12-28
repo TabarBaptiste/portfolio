@@ -64,3 +64,9 @@ Pour les tâches multi-étapes, énoncez un bref plan :
 ```
 
 Des critères de succès forts vous permettent de boucler indépendamment. Des critères faibles (« faire fonctionner ») nécessitent une clarification constante.
+
+## 5. Git et GitHub : aucune mention de Claude
+
+- Commits : auteur et committeur `TabarBaptiste <tabarbaptiste@gmail.com>`, sans `Co-Authored-By`, `Claude-Session` ni autre signature.
+- Noms de branche sans `claude` (ex. `feat/...`, `fix/...`).
+- Ne jamais créer, modifier, commenter ni fusionner une pull request. Pousser la branche, puis donner le lien `https://github.com/TabarBaptiste/portfolio/compare/main...<branche>?expand=1`.

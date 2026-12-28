@@ -201,10 +201,19 @@ const jsonLd = JSON.stringify([
                     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
                     document.head.appendChild(s);
                     window.dataLayer = window.dataLayer || [];
-                    function gtag() { dataLayer.push(arguments); }
+                    window.gtag = function () { window.dataLayer.push(arguments); };
+                    var gtag = window.gtag;
                     gtag("js", new Date());
                     gtag("config", GA_ID, { anonymize_ip: true });
                 };
+
+                // Clics e-mail et téléphone, non suivis par la mesure améliorée de GA4
+                // (window.gtag n'existe qu'après consentement)
+                document.addEventListener("click", function (e) {
+                    var link = e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+                    if (!link || !window.gtag) return;
+                    window.gtag("event", link.protocol === "mailto:" ? "contact_email_click" : "contact_phone_click");
+                });
 
                 var choice = localStorage.getItem(CONSENT_KEY);
                 if (choice === "granted") {
