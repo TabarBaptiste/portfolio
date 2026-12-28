@@ -172,6 +172,8 @@ const inputClasses =
 
         try {
             await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form);
+            // Envoi confirmé, compté seulement si GA est chargé (consentement)
+            (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead");
 
             if (messageDiv) {
                 messageDiv.className =
